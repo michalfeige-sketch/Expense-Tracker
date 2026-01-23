@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SmartWash Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="logo-circle">
+                <span class="logo-icon">🧺</span>
+            </div>
+            <h1>SmartWash Pro</h1>
+            <div class="loader-line"></div>
+        </div>
+    </div>
+
+    <!-- Background Decorations -->
+    <header class="app-header">
+        <button id="settingsBtn" class="icon-btn">⚙️</button>
+        <h1>SmartWash Pro</h1>
+        <div style="width: 24px;"></div> <!-- Spacer for centering -->
+    </header>
+
+    <!-- Settings Modal -->
+    <div id="settingsView" class="view overlay">
+        <div class="settings-container">
+            <div class="settings-header">
+                <h2>הגדרות</h2>
+                <button id="closeSettingsBtn" class="close-icon">&times;</button>
+            </div>
+            <div class="settings-body">
+                <div class="input-group">
+                    <label for="apiKeyInput">OpenAI API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="sk-...">
+                    <small>המפתח נשמר מקומית בדפדפן שלך בלבד.</small>
+                </div>
+                <button id="saveSettingsBtn" class="btn-primary">שמור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <main id="dashboardView" class="view active">
+        <div class="container">
+
+            <!-- Machine Config -->
+            <section class="machine-config glass">
+                <label for="machineBrand">המכונה שלי:</label>
+                <div class="select-wrapper">
+                    <select id="machineBrand">
+                        <option value="Samsung">Samsung</option>
+                        <option value="Bosch">Bosch</option>
+                        <option value="LG">LG</option>
+                        <option value="Constructa">Constructa</option>
+                        <option value="Miele">Miele</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Hero/Scan Section -->
+            <section class="scan-section">
+                <p class="instruction-text">צלם את התווית<br>לקבלת הוראות כביסה מדויקות</p>
+                <button id="startScanBtn" class="scan-btn">
+                    <span class="icon">📷</span>
+                    <span class="label">סרוק תווית</span>
+                </button>
+            </section>
+
+            <!-- Recent Scans (Placeholder for History Feature) -->
+            <section class="recent-scans">
+                <h3>סריקות אחרונות</h3>
+                <div class="scans-list" id="recentScansList">
+                    <div class="empty-state">אין סריקות אחרונות</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Camera View (Overlay) -->
+    <div id="cameraView" class="view overlay">
+        <div class="camera-container">
+            <video id="cameraFeed" autoplay playsinline></video>
+            <canvas id="captureCanvas" style="display:none;"></canvas>
+
+            <div class="camera-ui">
+                <div class="scan-frame"></div>
+                <p class="camera-hint">כוון את המצלמה לתווית הכביסה</p>
+
+                <div class="camera-controls">
+                    <button id="closeCameraBtn" class="secondary-btn">ביטול</button>
+                    <button id="captureBtn" class="capture-btn"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result View (Card) -->
+    <div id="resultView" class="view overlay">
+        <div class="result-container">
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="scan-thumbnail-wrapper">
+                        <img id="scanThumbnail" src="" alt="Sanned Label">
+                    </div>
+                    <h2>המלצת כביסה</h2>
+                    <button id="closeResultBtn" class="close-icon">&times;</button>
+                </div>
+
+                <div class="result-body">
+                    <div class="program-recommendation">
+                        <div class="rec-item">
+                            <span class="rec-label">תוכנית</span>
+                            <span class="rec-value highlight" id="recProgram">--</span>
+                        </div>
+                        <div class="rec-stats">
+                            <div class="stat">
+                                <span class="stat-icon">🌡️</span>
+                                <span class="stat-value" id="recTemp">--°C</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">🌀</span>
+                                <span class="stat-value" id="recSpin">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="warningsSection" class="warnings-section hidden">
+                        <h4>שים לב! ⚠️</h4>
+                        <p id="warningText"></p>
+                    </div>
+
+                    <div class="fabric-info">
+                        <small>זוהה:</small>
+                        <span id="fabricType">--</span>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="saveScanBtn" class="btn-primary">שמור בארון</button>
+                        <button id="newScanBtn" class="btn-secondary">סריקה חדשה</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

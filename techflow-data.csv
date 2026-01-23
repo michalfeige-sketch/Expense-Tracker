@@ -1,0 +1,33 @@
+Year,Revenue,Costs,Profit,Profit Margin %,New Customers,Lost Customers,Total Customers,Revenue per Customer,Employee Count
+2020,2500000,2000000,500000,20,420,85,850,2941,89
+2021,3100000,2400000,700000,22.6,588,102,1336,2320,112
+2022,3950000,2900000,1050000,26.6,798,120,2014,1961,145
+2023,4800000,3650000,1150000,24,825,165,2674,1795,189
+2024,5400000,4350000,1050000,19.4,720,245,3149,1715,225
+,,,,,,,,,
+Quarter,Year,Revenue This Quarter,Profit This Quarter,New Customers This Quarter,Lost Customers This Quarter,,,,
+Q1,2024,1250000,325000,180,52,,,,
+Q2,2024,1320000,298000,185,58,,,,
+Q3,2024,1380000,245000,175,68,,,,
+Q4,2024,1450000,182000,180,67,,,,
+,,,,,,,,,
+Recent Changes,Description,When,,,,,,,
+New CEO,Previous CEO left company,ספט-24,,,,,,,
+Price Increase,Raised prices by 15% for new customers,מרץ-24,,,,,,,
+New Product,Launched second product line,מאי-24,,,,,,,
+Big Customer Lost,Largest customer did not renew contract,אוק-24,,,,,,,
+Competitor Entry,New competitor entered market with lower prices,ינו-24,,,,,,,
+,,,,,,,,,
+Company Info,Value,,,,,,,,
+Company Name,TechFlow,,,,,,,,
+Industry,Software for small businesses,,,,,,,,
+Years in Business,6,,,,,,,,
+Main Product,Cloud-based accounting software,,,,,,,,
+Price per Customer per Year,1800,,,,,,,,
+Employees,225,,,,,,,,
+Office Locations,3,,,,,,,,
+,,,,,,,,,
+Financial Position,Amount,,,,,,,,
+Cash in Bank,1200000,,,,,,,,
+Money Owed to Others,800000,,,,,,,,
+Money Owed from Customers,650000,,,,,,,,

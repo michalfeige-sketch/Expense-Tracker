@@ -1,0 +1,119 @@
+1. Introduction
+SmartWash Pro is a smart application based on Artificial Intelligence (AI) and Computer Vision, designed to bridge the gap between complex manufacturer instructions on clothing labels and the daily operation of home washing machines.
+The app allows users to photograph a clothing label, automatically identifies the fabric composition and care instructions (symbols and text), and cross-references this data with the user’s specific washing machine model. The result is a precise, simple-to-operate recommendation that prevents irreversible damage to clothes while saving time and resources.
+Product Vision: To turn laundry into an error-free task by making advanced AI technology accessible through a simple and intuitive interface. The goal is to provide users with a "textile expert in their pocket" to ensure optimal care, extend garment life, and reduce unnecessary waste caused by ruined clothing.
+Problem Definition
+Despite technological advancements in home appliances, the average consumer faces three central difficulties:
+* Symbol Decoding: There are over 50 international textile care symbols. Most users cannot distinguish between types of spinning, dry cleaning, or various heat levels.
+* Machine Complexity: Modern washing machines offer dozens of programs (Eco, Synthetics, Delicate, etc.), but users tend to use one fixed program for fear of making a mistake.
+* Fabric Sensitivity: Modern fabrics (such as viscose, silk, and blended fabrics) are highly sensitive to temperature and spinning. A single mistake can lead to shrinkage or destruction of the garment.
+Project Goals
+* Identification Accuracy: Developing a mechanism based on the GPT-4o model capable of decoding labels even in home lighting conditions.
+* Personalization: Creating an interface that allows for matching according to the washing machine brand (Bosch, Samsung, LG, etc.).
+* User Experience (UX): Reaching the final result with minimum clicks (up to 3 clicks from opening the app).
+* User Education: Presenting information in a colorful and clear way that increases user confidence in operating the machine.
+
+2. Market Research, Target Audience, and Personas
+Market Analysis and Opportunity
+The home consumer goods market is undergoing an accelerated "digitization" process. While appliances are becoming "smart" (IoT), their physical user interfaces often remain complex and confusing.
+* The Need: There is an increase in the purchase of clothing made from technological and blended fabrics that require specific care.
+* The Opportunity: The growing use of smartphones for daily tasks allows for the introduction of an AI layer exactly at the friction point—in front of the machine in the laundry room.
+Target Audience
+The target audience is divided into three main groups:
+* Gen Z and Millennials: Users who adopt technology quickly, move into their first apartments, and lack traditional experience in home maintenance.
+* Fashion and Sustainability Enthusiasts: Users who invest significant money in clothes and want to extend the item's life (Slow Fashion) to reduce environmental and economic damage.
+* Young Parents: Dealing with large quantities of different types of laundry (baby clothes, sportswear, bedding) and needing a fast solution that saves thinking time.
+Personas
+* Persona 1: "The Lost Student"
+o Name: Idan, 24.
+o Background: Recently moved to a roommate apartment in Tel Aviv.
+o Challenge: Idan ruined an expensive linen shirt because he washed it at 60 degrees. He doesn't understand the meaning of the "triangle" or "circle" symbols on the label.
+o Need: An app that tells him exactly which button to press on the old machine in the apartment.
+* Persona 2: "The Lifestyle Expert"
+o Name: Maya, 32.
+o Background: Interior designer, purchases designer brand clothing and natural fabrics (silk, viscose).
+o Challenge: Maya knows she needs to be careful but doesn't have the energy to read online guides for every new item.
+o Need: A fast tool that confirms she isn't making a mistake and preserves fabric quality and color over time.
+Competitor Analysis
+FeatureSmartWash ProLaundry Guides (Web)Manufacturer Apps (Smart ThinQ, etc.)Visual Recognition (AI)Yes - Full No Partial (Brand products only) Machine MatchingYes - Cross-brand No Specific brand only Ease of UseHigh (Scan & Go) Low (Manual search) Medium (Requires Wi-Fi) Damage Prevention WarningsYes - Proactive No Partial 
+3. System Architecture and Technological Logic
+System Structure
+The system is built as a cloud-based Client-Server architecture, allowing for heavy image processing without burdening the user's end device.
+* Frontend Interface: An app developed in Anti-Gravity IDE. Its role is to manage camera access, collect user data (machine model), and display the final result.
+* AI Engine: Uses the OpenAI GPT-4o Vision API. The model receives the raw image and performs a multi-layered analysis:
+o OCR (Text Recognition): Reading the fabric composition (e.g., "100% Cotton").
+o Visual Recognition: Identifying international laundry icons.
+* Business Logic: An engine that translates AI recommendations into specific settings for the user's machine.
+3.2 Data Flow
+* Input: User films label + machine model ID is sent (e.g., "Samsung_B10").
+* Request: The app sends a POST request to the API including the image in Base64 format and the System Prompt.
+* Analysis: AI decodes the image and produces a structured JSON file.
+* Mapping: The system checks if the recommended temperature (e.g., 40°) exists in the chosen Samsung machine and suggests the closest program.
+* Output: Displaying the instructions card to the user.
+3.3 Prompt Engineering Specification
+To ensure a consistent and accurate result, a "Structured Prompting" technique is used. The system will send a fixed instruction to the model: "Analyze the attached label image. Extract the fabric type and washing instructions according to the symbols. Return a response strictly in JSON format including: fabric type, recommended temperature, spin speed, and special warnings." 
+3.4 Data Management
+* Local Storage (Database): Saving the user's machine settings so they don't have to enter them every time.
+* Scan Log: Saving the history of recent scans to allow users to return to instructions for previously washed items without re-scanning.
+* Privacy: Images are sent for processing only and are not permanently stored on the server.
+
+4. Detailed Functional Requirements
+This section defines exactly what the system must have (P0) and what would be nice to have (P1/P2).
+4.1 Machine Configuration
+IDRequirementDescriptionPriorityFR-01Brand SelectionUser selects from a list of manufacturers (Samsung, Bosch, etc.).P0FR-02Machine Type DefinitionChoice between front-load or top-load machine (affects programs).P1FR-03Save DefaultSystem remembers selection for future use without re-configuration.P04.2 AI Vision Engine
+IDRequirementDescriptionPriorityFR-04Label PhotographyCamera access including flash and focus support.P0FR-05Symbol RecognitionAuto-identification of basin (heat), triangle (bleach), and square (drying) icons.P0FR-06Text Recognition (OCR)Extracting fabric composition percentages (e.g., 95% Cotton, 5% Elastane).P0FR-07Natural Language AnalysisAbility to understand verbal instructions in free text (e.g., "Wash with similar colors").P14.3 Recommendation Engine
+IDRequirementDescriptionPriorityFR-08Program MatchingTranslating "Gentle" to the appropriate machine program (e.g., "Delicates").P0FR-09Temp CalculationDetermining the maximum allowed temperature according to the label.P0FR-10Color AlertsIdentifying dark/new clothes and issuing a separate wash warning.P1FR-11User VerificationDisplaying results for user approval before starting the machine.P04.4 Value Added Features
+IDRequirementDescriptionPriorityFR-12Scan History"Virtual closet" saving the last 10 scanned items.P1FR-13Multi-item SupportIntegrated recommendation for 2-3 items put together in the machine.P2FR-14GlossaryInternal guide showing the meaning of every laundry symbol.P2
+5. User Experience (UX) and User Interface (UI)
+5.1 Design Concept
+The design language of SmartWash Pro relies on values of "cleanliness," "precision," and "confidence". The app uses a Modern Minimalist style to prevent cognitive load.
+* Visual Metaphor: Use of water elements, bubbles, and soft fabric textures.
+* Operational Simplicity: Clear hierarchy where the main action (photography) is always centered.
+5.2 UX Principles
+* Error Prevention: The system actively warns against dangerous actions (like boiling silk).
+* Immediate Feedback: During image analysis, the user will see a "smart scan" animation.
+* Accessibility: Large, clear fonts (Sans Serif), wide buttons for wet hands, and high contrast.
+5.3 Style Guide
+* Color Palette:
+o Primary Blue (#007AFF): "Laundry Blue" – cleanliness, technology, trust.
+o Success Green (#34C759): Approval for safe programs.
+o Warning Orange (#FF9500): Special instructions.
+o Danger Red (#FF3B30): Critical warnings.
+o Clean White (#FFFFFF): Main background color.
+* Typography:
+o Main Font: Heebo or Assistant.
+o Weights: Bold for machine parameters, Regular for explanations.
+5.4 Screen Characterization
+* Dashboard: Large camera button in center; machine model at top; "recently scanned" scroll at bottom.
+* Camera Interface: Rectangular overlay for label placement; flash button.
+* Result Card: Scanned image with symbol "markers" at top; color-coded instructions in center (temp icon, program icon); "save to closet" button at bottom.
+
+6. User Flows and Use Cases
+6.1 Main User Flows
+* The Happy Path: Open app -> Click camera -> Scan -> AI Process -> Display Result -> User confirms.
+* Edge Case (Recognition Error): Blurry photo -> Low confidence score -> "Could not read label" feedback -> Manual fabric selection alternative.
+6.2 Technical Use Cases
+IDScenarioSystem LogicUser OutputUC-01Delicate viscose shirt scanIdentifies Viscose + Hand wash symbol."Choose Delicate, 30°, no spin".UC-02Coat with "Circle X" symbolIdentifies "Dry Clean Only" symbol.Red Warning: "Stop! Do not machine wash".UC-03Sports garment (synthetic)Identifies 100% Polyester + strong spin."Synthetics, 40°, 1200 RPM".UC-04Label-less garmentUser manually selects "Silk".Pulls standard silk wash rules.
+7. Non-Functional Requirements and Timeline
+7.1 Performance
+* Latency: Final result displayed in under 5 seconds.
+* Availability: 24/7 availability (subject to OpenAI API).
+* Resource Consumption: Lightweight app, battery efficient.
+7.2 Privacy & Security
+* Image Management: Photos are not saved on the server after analysis.
+* Permissions: Camera access only.
+* Local Storage: Machine and history data saved locally on-device.
+
+8. Summary, Appendices, and Future Outlook
+8.1 Project Summary
+SmartWash Pro offers an advanced technological solution to a simple daily problem. Using AI Vision, the app improves laundry efficiency and contributes to sustainability by preserving clothing quality. Combining OpenAI technology with a simple Anti-Gravity IDE interface proves that massive computational power can be made accessible for home use.
+8.2 Product Roadmap
+* Stain Identification: Photographing a specific stain for spot-cleaning instructions.
+* IoT Integration: Sending settings directly to smart Wi-Fi machines.
+* Garment Inventory: Usage statistics and wear-and-tear alerts.
+8.3 Appendix A: Glossary
+* GPT-4o Vision: Multi-modal language model capable of image analysis.
+* JSON: Format for organized data transfer between AI and app.
+* API: Interface allowing the app to "talk" to OpenAI servers.
+* RPM: Spin speed (Revolutions Per Minute).
+
